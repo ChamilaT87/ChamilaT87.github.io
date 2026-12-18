@@ -208,7 +208,7 @@ footer a{color:var(--gold-ink);text-decoration:none}
 .res.in .otp i{width:78%}
 .otp-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:8px;font-weight:600}
 .lt{display:grid;gap:6px}.lt div{height:8px;border-radius:8px;background:var(--rule)}.lt div:last-child{width:100%;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width 1.6s var(--ease) .5s}
-.res:not(.in) .lt div:last-child{width:100%}.res.in .lt div:last-child{width:80%}
+.res:not(.in) .lt div:last-child{width:100%}.res.in .lt div:last-child{width:83.3%}
 .units{display:flex;gap:6px}.units i{flex:1;height:22px;border-radius:5px;background:var(--gold-2);opacity:0;transform:translateY(8px);transition:all .5s var(--ease)}
 .res.in .units i{opacity:1;transform:none}
 .dots{display:grid;grid-template-columns:repeat(30,1fr);gap:2px}.dots i{aspect-ratio:1;border-radius:1px;background:var(--gold-2);opacity:0;transition:opacity .3s}
@@ -319,3 +319,19 @@ footer a{color:var(--gold-ink);text-decoration:none}
 .plan.go .s{animation:load .7s var(--ease) backwards}.plan.go .s4{animation-delay:.3s}.plan.go .s3{animation-delay:.65s}.plan.go .s2{animation-delay:1s}.plan.go .s1{animation-delay:1.35s}.plan.go .s5{animation-delay:1.8s}
 @keyframes load{from{clip-path:inset(0 100% 0 0 round 6px)}to{clip-path:inset(0 0 0 0 round 6px)}}
 @media (max-width:700px){.plan{overflow-x:auto;grid-template-columns:repeat(16,60px)}}
+/* before → after figures */
+.res .num .from{font-size:.5em;font-weight:700;color:var(--muted);letter-spacing:0;vertical-align:middle}
+.res .num .unit{font-size:.42em;font-weight:700;color:var(--muted)}
+.portrait .badge b{white-space:nowrap}
+/* wider menu needs the compact menu a little earlier */
+@media (max-width:1180px){
+  .nav{position:fixed;inset:var(--top) 0 auto;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 28px 26px;background:rgba(4,22,40,.97);transform:translateY(-130%);transition:transform .4s var(--ease)}
+  .topbar.open .nav{transform:none}.nav a{font-size:15px;padding:12px 0}.nav-toggle{display:grid}
+}
+/* eight menu items: keep on one line */
+.brand span,.nav a{white-space:nowrap}
+.nav{gap:18px}.nav a{font-size:12px;letter-spacing:1.2px}
+@media (max-width:1320px){
+  .nav{position:fixed;inset:var(--top) 0 auto;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 28px 26px;background:rgba(4,22,40,.97);transform:translateY(-130%);transition:transform .4s var(--ease)}
+  .topbar.open .nav{transform:none}.nav a{font-size:15px;padding:12px 0}.nav-toggle{display:grid}
+}

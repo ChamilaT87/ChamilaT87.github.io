@@ -60,8 +60,8 @@
       if (e.target.dataset.to) countUp(e.target);
     });
   }, { threshold: .14 });
-  document.querySelectorAll('.rv,.bar,.chart,.gantt,[data-to]').forEach(function (el) { io.observe(el); });
-  setTimeout(function () { document.querySelectorAll('.rv,.bar,.chart,.gantt').forEach(function (el) { el.classList.add('in'); }); document.querySelectorAll('[data-to]').forEach(countUp); }, 4000);
+  document.querySelectorAll('.rv,.bar,.chart,.gantt,.ta,[data-to]').forEach(function (el) { io.observe(el); });
+  setTimeout(function () { document.querySelectorAll('.rv,.bar,.chart,.gantt,.ta').forEach(function (el) { el.classList.add('in'); }); document.querySelectorAll('[data-to]').forEach(countUp); }, 4000);
 
   /* timeline: the gold rail fills as you scroll; steps light up as it reaches them */
   var tl = document.querySelector('.timeline');

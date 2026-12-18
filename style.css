@@ -335,3 +335,7 @@ footer a{color:var(--gold-ink);text-decoration:none}
   .nav{position:fixed;inset:var(--top) 0 auto;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 28px 26px;background:rgba(4,22,40,.97);transform:translateY(-130%);transition:transform .4s var(--ease)}
   .topbar.open .nav{transform:none}.nav a{font-size:15px;padding:12px 0}.nav-toggle{display:grid}
 }
+.portrait .b3{left:-62px;bottom:6%;animation-delay:-1.5s}
+.portrait .b2{right:-46px;bottom:auto;top:44%}
+@media (max-width:900px){.portrait .b3{left:-14px;bottom:-18px}.portrait .b2{right:-10px;top:auto;bottom:-18px}.portrait .b1{left:-14px;top:-22px}}
+.portrait .b2{right:-66px;top:2%;bottom:auto}

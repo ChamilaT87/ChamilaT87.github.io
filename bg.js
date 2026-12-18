@@ -29,16 +29,16 @@
   function drawPlanning(t) {
     ctx.clearRect(0, 0, W, H);
     // day grid
-    ctx.strokeStyle = 'rgba(159,200,245,.06)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(201,204,211,.06)'; ctx.lineWidth = 1;
     for (var x = 0; x < W; x += 46) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
     // stations (work centres)
     stations.forEach(function (sx) {
-      ctx.setLineDash([3, 7]); ctx.strokeStyle = 'rgba(159,200,245,.16)';
+      ctx.setLineDash([3, 7]); ctx.strokeStyle = 'rgba(201,204,211,.16)';
       ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, H); ctx.stroke(); ctx.setLineDash([]);
     });
     // lanes and the bundles flowing along them
     lanes.forEach(function (L, li) {
-      ctx.strokeStyle = 'rgba(159,200,245,.14)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(201,204,211,.14)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(0, L.y); ctx.lineTo(W, L.y); ctx.stroke();
       var bx = W * L.bottleneck;                                   // the slowest operation on this line
       ctx.fillStyle = 'rgba(224,87,63,.22)'; ctx.fillRect(bx - 2, L.y - 16, 4, 32);
@@ -49,11 +49,11 @@
         var x = base - slow;
         var a = Math.min(1, Math.max(0, (x + 60) / 120)) * Math.min(1, Math.max(0, (W + 60 - x) / 120));
         ctx.globalAlpha = a * (it.gold ? .6 : .38);
-        ctx.fillStyle = it.gold ? '#E2B36B' : '#7fb3e6';
+        ctx.fillStyle = it.gold ? '#C4A16F' : '#9A9EA9';
         roundRect(x, L.y - 6, it.w, 12, 4); ctx.fill();
         stations.forEach(function (sx) {                            // a flash as a bundle passes a station
           var dd = Math.abs(x + it.w / 2 - sx);
-          if (dd < 10) { ctx.globalAlpha = (1 - dd / 10) * .7; ctx.fillStyle = '#ffe2a6'; ctx.beginPath(); ctx.arc(sx, L.y, 5, 0, 6.3); ctx.fill(); }
+          if (dd < 10) { ctx.globalAlpha = (1 - dd / 10) * .7; ctx.fillStyle = '#EBDDC2'; ctx.beginPath(); ctx.arc(sx, L.y, 5, 0, 6.3); ctx.fill(); }
         });
         ctx.globalAlpha = 1;
       });
@@ -100,7 +100,7 @@
     for (k = 1; k <= last; k++) ctx.lineTo(pts[k][0], pts[k][1]);
     ctx.strokeStyle = 'rgba(242,196,107,.75)'; ctx.lineWidth = 2.5; ctx.shadowColor = '#F2C46B'; ctx.shadowBlur = 14; ctx.stroke(); ctx.shadowBlur = 0;
     var hx = pts[last][0], hy = pts[last][1], pr = 5 + Math.sin(t * 5) * 2;
-    ctx.fillStyle = '#ffe2a6'; ctx.beginPath(); ctx.arc(hx, hy, 4, 0, 6.3); ctx.fill();
+    ctx.fillStyle = '#EBDDC2'; ctx.beginPath(); ctx.arc(hx, hy, 4, 0, 6.3); ctx.fill();
     ctx.strokeStyle = 'rgba(255,226,166,.5)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(hx, hy, pr + 6, 0, 6.3); ctx.stroke();
     ctx.restore();
   }
